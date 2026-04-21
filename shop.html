@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop — LuxeMarket</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/shop.css"/>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-logo">LuxeMarket</div>
+  <div class="preloader-bar"><div class="preloader-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">LuxeMarket</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="categoriespage.html">Categories</a></li>
+    <li><a href="wishlistpage.html">Wishlist</a></li>
+    <li><a href="contactpage.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <input type="text" class="nav-search" placeholder="🔍  Search products..." id="navSearch" />
+    <a href="#" class="cart-btn" onclick="openCart();return false;">
+      🛒 Cart <span class="cart-count" style="display:none">0</span>
+    </a>
+  </div>
+  <div class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+
+</nav>
+
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" style="display:none;position:fixed;top:70px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:999;padding:20px 5%;">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:16px;">
+    <li><a href="index.html" style="color:var(--text);text-decoration:none;font-weight:600">Home</a></li>
+    <li><a href="shop.html" style="color:var(--text);text-decoration:none;font-weight:600">Shop</a></li>
+    <li><a href="categoriespage.html" style="color:var(--text);text-decoration:none;font-weight:600">Categories</a></li>
+    <li><a href="wishlistpage.html" style="color:var(--text);text-decoration:none;font-weight:600">Wishlist</a></li>
+    <li><a href="contactpage.html" style="color:var(--text);text-decoration:none;font-weight:600">Contact</a></li>
+  </ul>
+  <input type="text" style="margin-top:16px;width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 16px;color:var(--text);font-family:DM Sans,sans-serif;" placeholder="Search products...">
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <h1>Our <span>Shop</span></h1>
+    <p>Browse 120+ premium products across 9 categories</p>
+    <div class="breadcrumb"><a href="">Home</a> / <span>Shop</span></div>
+  </div>
+</div>
+
+<!-- SHOP LAYOUT -->
+<div class="shop-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="shop-sidebar" id="shopSidebar">
+    <div class="sidebar-section">
+      <h3>Categories</h3>
+      <div id="sidebarCategories"></div>
+    </div>
+    <div class="sidebar-section">
+      <h3>Price Range</h3>
+      <div class="price-filter">
+        <div class="price-inputs">
+          <input type="number" id="priceMin" placeholder="Min" class="price-input" />
+          <span>—</span>
+          <input type="number" id="priceMax" placeholder="Max" class="price-input" />
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:12px;justify-content:center" onclick="applyFilters()">Apply</button>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <h3>Rating</h3>
+      <div class="rating-filter">
+        <label class="rating-option"><input type="radio" name="rating" value="0" checked onchange="applyFilters()"> All Ratings</label>
+        <label class="rating-option"><input type="radio" name="rating" value="4.5" onchange="applyFilters()"> ★ 4.5 & above</label>
+        <label class="rating-option"><input type="radio" name="rating" value="4.0" onchange="applyFilters()"> ★ 4.0 & above</label>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <h3>Filter Tags</h3>
+      <div class="tag-filters">
+        <button class="tag-btn" data-badge="" onclick="toggleBadge(this,'')">All</button>
+        <button class="tag-btn" data-badge="hot" onclick="toggleBadge(this,'hot')">🔥 Hot</button>
+        <button class="tag-btn" data-badge="new" onclick="toggleBadge(this,'new')">✨ New</button>
+        <button class="tag-btn" data-badge="sale" onclick="toggleBadge(this,'sale')">💸 Sale</button>
+        <button class="tag-btn" data-badge="luxury" onclick="toggleBadge(this,'luxury')">👑 Luxury</button>
+        <button class="tag-btn" data-badge="bestseller" onclick="toggleBadge(this,'bestseller')">📚 Bestseller</button>
+      </div>
+    </div>
+    <button class="btn-secondary" style="width:100%;justify-content:center;margin-top:8px" onclick="resetFilters()">Reset All Filters</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="shop-main">
+    <div class="products-toolbar">
+      <span class="products-count" id="productCount">Loading...</span>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridView" onclick="setView('grid')">⊞</button>
+          <button class="view-btn" id="listView" onclick="setView('list')">☰</button>
+        </div>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="default">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="reviews">Most Reviews</option>
+          <option value="name">Name A-Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="shopGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-title">🛒 Your Cart</div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-summary">
+      <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
+      <div class="cart-summary-row"><span>Shipping</span><span id="cartShipping">₦0</span></div>
+      <div class="cart-summary-row total"><span>Total</span><span id="cartTotal">₦0</span></div>
+    </div>
+    <a href="checkoutpage.html" class="checkout-btn" onclick="closeCart()">Proceed to Checkout 🔒</a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span class="toast-msg">Item added to cart!</span>
+</div>
+
+<footer style="padding:30px 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:60px">
+  <a href="index.html" class="nav-logo">LuxeMarket</a>
+  <p style="color:var(--text-muted);font-size:0.8rem">© 2024 LuxeMarket. Payment by <strong style="color:var(--accent)">Paystack</strong></p>
+</footer>
+
+<script src="javascripts/productdatafile.js"></script>
+<script src="javascripts/shoppage.js"></script>
+</body>
+</html>
